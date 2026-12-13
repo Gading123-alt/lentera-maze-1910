@@ -1,8 +1,8 @@
 # LENTERA SESAT — the maze moves when you blink
 
-[![make.fun competition](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/c/best-maze-game-20261212-1200)
-[![make.fun rank](https://make.fun/badge/best-maze-game-20261212-1200.svg?type=rank)](https://make.fun/c/best-maze-game-20261212-1200)
-[![make.fun reward](https://make.fun/badge/best-maze-game-20261212-1200.svg?type=reward)](https://make.fun/c/best-maze-game-20261212-1200)
+[![make.fun competition](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_campaign=best-maze-game-20261212-1200)
+[![make.fun rank](https://make.fun/badge/best-maze-game-20261212-1200/Gading123-alt/lentera-maze-1910/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_campaign=best-maze-game-20261212-1200)
+[![make.fun reward](https://make.fun/badge/best-maze-game-20261212-1200/Gading123-alt/lentera-maze-1910/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_campaign=best-maze-game-20261212-1200)
 
 A lantern maze where every blink redraws one wall behind you. Find 3–4 brass
 keys, keep the oil burning, chalk your dead ends, and reach the green door
