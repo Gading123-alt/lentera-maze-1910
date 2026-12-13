@@ -1,44 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Maze Eats Your Trail</title>
-<link rel="stylesheet" href="style.css"></head>
+<title>LENTERA SESAT — the maze moves when you blink</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header>
-  <div><h1>THE MAZE EATS YOUR TRAIL</h1>
-  <p>Leave a golden thread. Something behind you is eating it. Grab 3 moon keys, reach the gate, don't let the thread run out.</p></div>
-  <div class="hud" id="hud"></div>
-</header>
-<main>
-  <section class="stage">
-    <canvas id="game" width="980" height="660"></canvas>
-    <div id="banner"></div>
+<main id="stage">
+  <canvas id="board" width="1280" height="720" aria-label="Lantern maze game board"></canvas>
+  <section id="hud" aria-label="Run status">
+    <div class="brand"><strong>LENTERA SESAT</strong><span>THE MAZE MOVES WHEN YOU BLINK</span></div>
+    <div class="stat"><label>TIME</label><b id="time">00:00.0</b></div>
+    <div class="stat"><label>STEPS</label><b id="steps">0</b></div>
+    <div class="stat"><label>OIL</label><b id="oil">100</b></div>
+    <div class="stat"><label>KEYS</label><b id="keys">0 / 3</b></div>
+    <div class="stat"><label>MAP</label><b id="mapped">0%</b></div>
+    <div class="stat"><label>LEVEL</label><b id="level">1 · Ember Yard</b></div>
   </section>
-  <aside>
-    <h2>Map that fills as you go</h2>
-    <canvas id="map" width="300" height="212"></canvas>
-    <div class="thread"><span>Thread left</span><div class="bar"><i id="threadBar"></i></div><b id="threadText"></b></div>
-    <div class="buttons">
-      <button id="startBtn">▶ Start run</button>
-      <button id="autoBtn">🤖 Watch autopilot</button>
-      <button id="pauseBtn">⏸ Pause</button>
-      <button id="nextBtn">Next maze →</button>
-    </div>
-    <div class="pad">
-      <button data-dir="0,-1">↑</button>
-      <button data-dir="-1,0">←</button><button data-dir="1,0">→</button>
-      <button data-dir="0,1">↓</button>
-    </div>
-    <h3>How to play</h3>
-    <ul>
-      <li><b>Move:</b> WASD / arrow keys / click a neighbouring cell / pad.</li>
-      <li><b>Thread:</b> every step lays golden thread. The devourer eats it from behind, faster each level.</li>
-      <li><b>Keys:</b> collect all 3 moon keys to unlock the EXIT gate.</li>
-      <li><b>Caught:</b> if the maw reaches you, lose a heart and your thread resets. 3 hearts per run.</li>
-      <li><b>Score:</b> keys, speed and thread surviving at the gate.</li>
-    </ul>
-    <p class="note">Cold-play proof: press <b>Watch autopilot</b> — it pathfinds to every key and the gate with no input.</p>
-  </aside>
+  <section id="tools" aria-label="Tools">
+    <button id="tool-chalk" type="button">1 CHALK <b>×6</b></button>
+    <button id="tool-flare" type="button">2 FLARE <b>×3</b></button>
+    <button id="tool-compass" type="button">3 COMPASS <b>×4</b></button>
+    <button id="tool-blink" type="button">SPACE BLINK-SHIFT</button>
+    <button id="tool-auto" type="button">P AUTOPILOT</button>
+  </section>
+  <p id="message">Find 3 brass keys, keep the lantern lit, reach the green door. Every blink redraws one wall behind you.</p>
+  <p id="legend">WASD / arrows move · click a corridor to walk there · wrong turns burn oil · chalk marks a dead end forever</p>
 </main>
-<script type="module" src="src/game.js"></script>
-</body></html>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

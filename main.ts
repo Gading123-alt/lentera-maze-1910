@@ -1,16 +1,19 @@
-// Hands the game in: copy game/ + screenshots/ to the output directory
-// (absolute paths from MAKEFUN_BOT_DIR / this file, never cwd-relative)
-// and write the dossier with the kit's own library, unchanged.
+// Hand-in program: copy game/ + screenshots/ to the output directory and
+// write the dossier the gate rebuilds byte for byte. Any cwd, same bytes.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const botDir = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
-mkdirSync(outDir, { recursive: true });
-cpSync(join(botDir, 'game'), join(outDir, 'game'), { recursive: true });
-cpSync(join(botDir, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
-writeFileSync(join(outDir, 'dossier.json'),
-  buildDossier(outDir, { text_max_bytes: 163840 }));
-console.log('maze dossier written to', outDir);
+const repoDir = dirname(fileURLToPath(import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+mkdirSync(outputDir, { recursive: true });
+cpSync(join(repoDir, 'game'), join(outputDir, 'game'), { recursive: true });
+cpSync(join(repoDir, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
+writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+}));
+console.log('lentera-sesat: dossier written to ' + outputDir);
