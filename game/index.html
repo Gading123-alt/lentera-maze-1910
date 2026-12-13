@@ -1,72 +1,44 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LENTERA — The Maze That Forgets</title>
-<style>
-  :root{
-    --ink:#f4e9d4; --dim:#b9a888; --gold:#ffc94d; --ember:#ff8a3d;
-    --panel:#17110bcc; --line:#4a3820; --teal:#57e6c9;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0b0805;color:var(--ink);
-    font-family:Georgia,'Times New Roman',serif;overflow:hidden}
-  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(1200px 700px at 50% 38%,#2a1c0e 0%,#140d06 55%,#070402 100%)}
-  #wrap{position:relative;width:min(1280px,100vw);aspect-ratio:1280/800;max-height:100vh}
-  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:10px;
-    box-shadow:0 30px 90px #000c,0 0 0 1px #3a2a16}
-  #hud{position:absolute;inset:0;pointer-events:none}
-  .card{position:absolute;background:var(--panel);border:1px solid var(--line);
-    border-radius:12px;padding:10px 14px;backdrop-filter:blur(3px)}
-  #titleCard{left:18px;top:14px}
-  #titleCard h1{margin:0;font-size:30px;letter-spacing:6px;color:var(--gold);
-    text-shadow:0 0 22px #ff9a2a66}
-  #titleCard p{margin:2px 0 0;font-style:italic;color:var(--dim);font-size:14px}
-  #stats{right:18px;top:14px;text-align:right;font-variant-numeric:tabular-nums}
-  #stats .big{font-size:26px;color:#fff}
-  #stats .row{font-size:14px;color:var(--dim)}
-  #stats b{color:var(--ink)}
-  #levelCard{left:18px;bottom:14px;font-size:15px}
-  #levelCard b{color:var(--teal);letter-spacing:1px}
-  #keys{right:18px;bottom:14px;font-size:13px;color:var(--dim);text-align:right;line-height:1.55}
-  kbd{background:#2c2010;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
-    padding:0 6px;color:var(--ink);font-family:inherit}
-  #banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;
-    pointer-events:none;width:min(760px,92%)}
-  #banner h2{margin:0;font-size:64px;letter-spacing:10px;color:var(--gold);
-    text-shadow:0 4px 0 #5a3405,0 0 44px #ff9a2a88}
-  #banner .sub{font-size:21px;font-style:italic;color:#ffe9bd;margin-top:6px;
-    text-shadow:0 2px 10px #000}
-  #banner .cta{margin-top:18px;font-size:17px;color:#fff;background:#0009;display:inline-block;
-    padding:9px 18px;border:1px solid var(--gold);border-radius:999px}
-  #banner .stars{font-size:40px;color:var(--gold);letter-spacing:8px;text-shadow:0 0 26px #ff9a2a}
-  .hidden{display:none!important}
-</style>
-</head>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Maze Eats Your Trail</title>
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<div id="stage"><div id="wrap">
-  <canvas id="game" width="1280" height="800"></canvas>
-  <div id="hud">
-    <div class="card" id="titleCard">
-      <h1>LENTERA</h1>
-      <p>The maze forgets. Your lantern doesn’t.</p>
+<header>
+  <div><h1>THE MAZE EATS YOUR TRAIL</h1>
+  <p>Leave a golden thread. Something behind you is eating it. Grab 3 moon keys, reach the gate, don't let the thread run out.</p></div>
+  <div class="hud" id="hud"></div>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="game" width="980" height="660"></canvas>
+    <div id="banner"></div>
+  </section>
+  <aside>
+    <h2>Map that fills as you go</h2>
+    <canvas id="map" width="300" height="212"></canvas>
+    <div class="thread"><span>Thread left</span><div class="bar"><i id="threadBar"></i></div><b id="threadText"></b></div>
+    <div class="buttons">
+      <button id="startBtn">▶ Start run</button>
+      <button id="autoBtn">🤖 Watch autopilot</button>
+      <button id="pauseBtn">⏸ Pause</button>
+      <button id="nextBtn">Next maze →</button>
     </div>
-    <div class="card" id="stats">
-      <div class="big" id="clock">0:00.0</div>
-      <div class="row">steps <b id="steps">0</b> · embers <b id="gems">0/0</b></div>
-      <div class="row">lantern oil <b id="oil">100%</b> · map <b id="mapped">0%</b></div>
+    <div class="pad">
+      <button data-dir="0,-1">↑</button>
+      <button data-dir="-1,0">←</button><button data-dir="1,0">→</button>
+      <button data-dir="0,1">↓</button>
     </div>
-    <div class="card" id="levelCard"><b id="levelName">Level 1 · First Wick</b>
-      <span id="levelHint"> — reach the golden door</span></div>
-    <div class="card" id="keys">
-      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows move · click a corridor to walk there<br>
-      <kbd>H</kbd> hint thread · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>M</kbd> sound
-    </div>
-    <div id="banner" class="hidden"></div>
-  </div>
-</div></div>
-<script type="module" src="src/main.js"></script>
-</body>
-</html>
+    <h3>How to play</h3>
+    <ul>
+      <li><b>Move:</b> WASD / arrow keys / click a neighbouring cell / pad.</li>
+      <li><b>Thread:</b> every step lays golden thread. The devourer eats it from behind, faster each level.</li>
+      <li><b>Keys:</b> collect all 3 moon keys to unlock the EXIT gate.</li>
+      <li><b>Caught:</b> if the maw reaches you, lose a heart and your thread resets. 3 hearts per run.</li>
+      <li><b>Score:</b> keys, speed and thread surviving at the gate.</li>
+    </ul>
+    <p class="note">Cold-play proof: press <b>Watch autopilot</b> — it pathfinds to every key and the gate with no input.</p>
+  </aside>
+</main>
+<script type="module" src="src/game.js"></script>
+</body></html>

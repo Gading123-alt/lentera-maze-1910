@@ -1,23 +1,17 @@
-// Deterministic seeded randomness: the same seed always grows the same maze,
-// so a screenshot, a hint and a replay all agree about the walls.
+// Deterministic seeded RNG so every run, screenshot and autopilot replay agrees.
 export function makeRng(seed) {
-  let state = (seed >>> 0) || 0x9e3779b9;
-  return function next() {
-    state ^= state << 13; state >>>= 0;
-    state ^= state >> 17;
-    state ^= state << 5; state >>>= 0;
-    return state / 4294967296;
+  let s = seed >>> 0 || 1;
+  return () => {
+    s ^= s << 13; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
   };
 }
-
-export function rngInt(rng, bound) {
-  return Math.floor(rng() * bound);
-}
-
-export function shuffle(rng, list) {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = rngInt(rng, i + 1);
-    [list[i], list[j]] = [list[j], list[i]];
+export const pick = (rng, xs) => xs[Math.floor(rng() * xs.length)];
+export const shuffle = (rng, xs) => {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return list;
-}
+  return a;
+};

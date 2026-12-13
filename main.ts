@@ -1,34 +1,16 @@
-// LENTERA entry program: hand the static game and its screenshots to the
-// grader and write the dossier the judge reads, using the kit's own library
-// so the dossier matches the gate's rebuild byte for byte.
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Hands the game in: copy game/ + screenshots/ to the output directory
+// (absolute paths from MAKEFUN_BOT_DIR / this file, never cwd-relative)
+// and write the dossier with the kit's own library, unchanged.
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
+import { buildDossier } from './vendor/makefun-game.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
-}
-
-const caps: DossierCaps = {
-  text_max_bytes: 163840,
-  screenshots: { max: 4, max_bytes: 262144 },
-  game_max_files: 993,
-  game_max_bytes: 50331648,
-  game_path_max_bytes: 1000,
-};
-
-try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('LENTERA handed in: game/, screenshots/ and dossier.json written. The maze forgets; the dossier remembers.');
-} catch (err) {
-  if (!(err instanceof DossierError)) throw err;
-  console.error(`dossier refused: ${err.message}`);
-  process.exitCode = 1;
-}
+const botDir = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+mkdirSync(outDir, { recursive: true });
+cpSync(join(botDir, 'game'), join(outDir, 'game'), { recursive: true });
+cpSync(join(botDir, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
+writeFileSync(join(outDir, 'dossier.json'),
+  buildDossier(outDir, { text_max_bytes: 163840 }));
+console.log('maze dossier written to', outDir);
